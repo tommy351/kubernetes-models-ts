@@ -1,5 +1,5 @@
 ---
-"@kubernetes-models/clickhouse-com-operator": minor
+"@kubernetes-models/clickhouse": minor
 ---
 
-First release.
+Add `ClickHouseCluster` and `KeeperCluster` CRDs from the official [ClickHouse Operator](https://github.com/ClickHouse/clickhouse-operator).

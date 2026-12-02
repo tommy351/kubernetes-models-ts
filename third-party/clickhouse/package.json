@@ -45,7 +45,8 @@
   },
   "crd-generate": {
     "input": [
-      "./crds/crd.yaml"
+      "./crds/crd.yaml",
+      "https://github.com/ClickHouse/clickhouse-operator/releases/download/v0.0.8/clickhouse-operator-crds.yaml"
     ],
     "output": "./gen"
   }
