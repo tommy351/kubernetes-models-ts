@@ -1,5 +1,11 @@
 # @kubernetes-models/clickhouse
 
+## 1.1.0
+
+### Minor Changes
+
+- [#284](https://github.com/tommy351/kubernetes-models-ts/pull/284) [`e1e93fe`](https://github.com/tommy351/kubernetes-models-ts/commit/e1e93fe1c1b4c1abc6b98b30f0a93b5fee70eb14) Thanks [@alexey-milovidov](https://github.com/alexey-milovidov)! - Add `ClickHouseCluster` and `KeeperCluster` CRDs from the official [ClickHouse Operator](https://github.com/ClickHouse/clickhouse-operator).
+
 ## 1.0.1
 
 ### Patch Changes
