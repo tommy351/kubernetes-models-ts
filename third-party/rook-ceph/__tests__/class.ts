@@ -191,6 +191,18 @@ describe("CephObjectStoreUser", () => {
   it("validate", () => {
     expect(() => user.validate()).not.toThrow();
   });
+
+  it.each([1073741824, "1Gi", null])(
+    "validate quotas.maxSize = %s",
+    (maxSize) => {
+      const user = new CephObjectStoreUser({
+        metadata: { name: "my-user" },
+        spec: { store: "my-store", quotas: { maxSize } },
+      });
+
+      expect(() => user.validate()).not.toThrow();
+    },
+  );
 });
 
 describe("CephNFS", () => {
