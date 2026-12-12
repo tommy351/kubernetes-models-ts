@@ -9,11 +9,12 @@ const rBase64 =
 
 // https://github.com/kubernetes/apimachinery/blob/8c18d83/pkg/api/resource/quantity.go
 const rSignedNumber = /[+-]?(?:\d+|\d+\.\d+|\d+\.|\.\d+)/;
-// https://physics.nist.gov/cuu/Units/binary.html
+// https://github.com/kubernetes/apimachinery/blob/v0.37.2/pkg/api/resource/suffix.go
 const rBinarySI = /[KMGTPE]i/;
-// https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes
-const rDecimalSI = /(?:[YZEPTGMkhdcmunpfazy]|da)/;
-const rDecimalExponent = new RegExp(`[eE]${rSignedNumber.source}`);
+// Kubernetes only supports a subset of SI prefixes.
+const rDecimalSI = /[numkMGTPE]/;
+// Exponent must be an integer (parsed with strconv.ParseInt).
+const rDecimalExponent = /[eE][+-]?\d+/;
 const rQuantitySuffix = new RegExp(
   `(?:${rBinarySI.source}|${rDecimalSI.source}|${rDecimalExponent.source})?`,
 );
