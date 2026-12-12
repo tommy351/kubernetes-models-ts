@@ -48,6 +48,24 @@ function fixMissingSchemaType(schema: Schema): void {
       schema.type = "object";
     } else if (schema.items) {
       schema.type = "array";
+    } else if (schema.additionalProperties) {
+      schema.type = "object";
+    }
+  }
+
+  // Ajv rejects `nullable` without `type`. This happens on untyped schemas
+  // such as `x-kubernetes-int-or-string` fields (`anyOf: [integer, string]`),
+  // so express nullability as an extra alternative instead.
+  if (schema.nullable && !schema.type) {
+    delete schema.nullable;
+
+    if (schema.anyOf) {
+      schema.anyOf = [...schema.anyOf, { type: "null" }];
+    } else if (schema.oneOf) {
+      schema.oneOf = [...schema.oneOf, { type: "null" }];
+    } else if (schema.allOf) {
+      schema.anyOf = [{ allOf: schema.allOf }, { type: "null" }];
+      delete schema.allOf;
     }
   }
 }
