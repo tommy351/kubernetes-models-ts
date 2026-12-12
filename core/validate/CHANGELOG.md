@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.0.3
+
+### Patch Changes
+
+- [#287](https://github.com/tommy351/kubernetes-models-ts/pull/287) [`18e2846`](https://github.com/tommy351/kubernetes-models-ts/commit/18e2846514480fd0bc7d27dbbf91ff80607f8c37) Thanks [@tommy351](https://github.com/tommy351)! - Restrict `quantity` format to the SI suffixes and integer exponents accepted by Kubernetes.
+
 ## 5.0.2
 
 ### Patch Changes
