@@ -1,6 +1,6 @@
 {
   "name": "@kubernetes-models/vault-secrets-operator",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "HashiCorp Vault Secrets Operator models",
   "repository": {

@@ -1,5 +1,11 @@
 # Change Log
 
+## 6.1.2
+
+### Patch Changes
+
+- [#272](https://github.com/tommy351/kubernetes-models-ts/pull/272) [`97d9b6d`](https://github.com/tommy351/kubernetes-models-ts/commit/97d9b6dd74efc4b764dbfcda7ff9992be28cac3b) Thanks [@tommy351](https://github.com/tommy351)! - Support `nullable` on untyped schemas (e.g. `x-kubernetes-int-or-string` fields) and infer `type: object` from `additionalProperties`.
+
 ## 6.1.1
 
 ### Patch Changes
